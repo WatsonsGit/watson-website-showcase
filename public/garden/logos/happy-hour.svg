@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" fill="none">
+  <!-- Happy Hour Finance — iOS app icon, 1024x1024, 230px corner radius -->
+
+  <defs>
+    <linearGradient id="paperBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F5EFE6"/>
+      <stop offset="100%" stop-color="#EDE3D2"/>
+    </linearGradient>
+
+    <pattern id="grain" x="0" y="0" width="4" height="4" patternUnits="userSpaceOnUse">
+      <rect width="4" height="4" fill="transparent"/>
+      <circle cx="1" cy="1" r="0.3" fill="#000" opacity="0.015"/>
+      <circle cx="3" cy="3" r="0.3" fill="#000" opacity="0.015"/>
+    </pattern>
+
+    <!-- Radial highlight on the coin for depth -->
+    <radialGradient id="coinShine" cx="35%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#F0CC7A"/>
+      <stop offset="60%" stop-color="#D4A04A"/>
+      <stop offset="100%" stop-color="#B8893A"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Cream rounded square background -->
+  <rect width="1024" height="1024" rx="230" ry="230" fill="url(#paperBg)"/>
+  <rect width="1024" height="1024" rx="230" ry="230" fill="url(#grain)"/>
+
+  <!-- Subtle hairline accent at the top (LPM signature line) -->
+  <line x1="412" y1="180" x2="612" y2="180"
+        stroke="#C8472A"
+        stroke-width="6"
+        stroke-linecap="round"
+        opacity="0.85"/>
+
+  <!-- Center the glyph -->
+  <g transform="translate(512, 540)">
+    <!-- Liquid (Gold tint, behind the coin) -->
+    <path d="M -310 -120 Q -310 80 0 80 Q 310 80 310 -120 Z"
+          fill="#D4A04A" fill-opacity="0.22"/>
+
+    <!-- Coupe glass bowl (Ember stroke) -->
+    <path d="M -330 -140 L 330 -140 Q 296 130 0 130 Q -296 130 -330 -140 Z"
+          fill="none"
+          stroke="#C8472A"
+          stroke-width="42"
+          stroke-linejoin="round"
+          stroke-linecap="round"/>
+
+    <!-- Gold coin in the center of the glass -->
+    <circle cx="0" cy="-20" r="135" fill="url(#coinShine)" stroke="#A07820" stroke-width="11"/>
+    <!-- Inner coin ring -->
+    <circle cx="0" cy="-20" r="108" fill="none" stroke="#A07820" stroke-width="5" opacity="0.55"/>
+
+    <!-- $ symbol on the coin -->
+    <text x="0" y="38"
+          text-anchor="middle"
+          font-family="'Source Sans 3', 'Helvetica Neue', Helvetica, Arial, sans-serif"
+          font-weight="700"
+          font-size="170"
+          fill="#F5EFE6">$</text>
+
+    <!-- Sparkles around the coin -->
+    <g fill="#D4A04A" opacity="0.85">
+      <path d="M -230 -90 L -212 -108 L -230 -126 L -248 -108 Z"/>
+      <path d="M 220 -100 L 234 -114 L 220 -128 L 206 -114 Z"/>
+      <path d="M -170 60 L -156 46 L -170 32 L -184 46 Z"/>
+      <path d="M 200 70 L 211 59 L 200 48 L 189 59 Z"/>
+    </g>
+
+    <!-- Stem -->
+    <line x1="0" y1="130" x2="0" y2="300"
+          stroke="#C8472A"
+          stroke-width="42"
+          stroke-linecap="round"/>
+
+    <!-- Base -->
+    <line x1="-145" y1="320" x2="145" y2="320"
+          stroke="#C8472A"
+          stroke-width="42"
+          stroke-linecap="round"/>
+
+    <!-- Cherry on a pick -->
+    <line x1="232" y1="-180" x2="278" y2="-300"
+          stroke="#5A3A1A"
+          stroke-width="10"
+          stroke-linecap="round"/>
+    <circle cx="284" cy="-310" r="42" fill="#A03524"/>
+    <circle cx="272" cy="-322" r="11" fill="#E07355" opacity="0.85"/>
+  </g>
+</svg>

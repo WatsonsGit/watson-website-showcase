@@ -1,0 +1,290 @@
+@import "tailwindcss";
+
+/* ═══ Brand Design Tokens ═══ */
+:root {
+  /* Foundation — Ember (Brand Lead) */
+  --ember: #AD5038;
+  --ember-light: #C4694F;
+  --ember-bright: #D07A5C;
+  --ember-deep: #8B3A25;
+
+  /* Warm Support — Gold */
+  --gold: #C4A574;
+  --gold-light: #D4B88A;
+  --gold-dark: #A88C5E;
+
+  /* Secondary — Content Taxonomy */
+  --sage: #5C7A6B;
+  --sage-light: #7A9B8A;
+  --slate: #4A5D6B;
+  --slate-light: #6A8090;
+
+  /* Backgrounds */
+  --cream: #FAF9F6;
+  --warm-white: #F5F2ED;
+  --parchment: #EEE9E0;
+  --charcoal: #2A2A2A;
+  --dark-bg: #181818;
+  --dark-surface: #1F1F1F;
+  --dark-elevated: #262626;
+  --dark-border: #333333;
+
+  /* Gradients */
+  --gradient-warm: linear-gradient(135deg, #AD5038, #C4A574);
+  --gradient-ember: linear-gradient(135deg, #8B3A25, #AD5038, #C4694F);
+  --gradient-warm-vertical: linear-gradient(to bottom, #AD5038, #C4A574);
+
+  /* Garden of Edenville Labs - distinct green world */
+  --garden-green: #25B06A;
+  --garden-green-light: #4EBF78;
+  --garden-green-dark: #207A48;
+  --garden-blue: #3B8DF5;
+  --garden-blue-light: #6DC0F2;
+  --garden-blue-dark: #174ECD;
+  --garden-gold: #EBB517;
+  --garden-orange: #EB7A17;
+  --garden-purple: #8B4DE0;
+  --garden-rose: #E05068;
+  --garden-bg: #0D1117;
+  --garden-fg: #E5EDE8;
+  --garden-card: #131D24;
+  --garden-secondary: #1B2730;
+  --garden-muted: #212D33;
+  --garden-border: #253339;
+  --garden-faint: #5A7268;
+  --garden-grad-main: linear-gradient(135deg, #25B06A, #3B8DF5);
+  --garden-grad-text: linear-gradient(135deg, #25B06A 0%, #4EBF78 40%, #3B8DF5 100%);
+  --garden-grad-radial: radial-gradient(ellipse at top, rgba(37,176,106,0.10), transparent 55%), radial-gradient(ellipse at bottom, rgba(59,141,245,0.06), transparent 55%);
+}
+
+/* ═══ Tailwind v4 Theme ═══ */
+@theme inline {
+  /* Colors */
+  --color-ember: #AD5038;
+  --color-ember-light: #C4694F;
+  --color-ember-bright: #D07A5C;
+  --color-ember-deep: #8B3A25;
+  --color-gold: #C4A574;
+  --color-gold-light: #D4B88A;
+  --color-gold-dark: #A88C5E;
+  --color-sage: #5C7A6B;
+  --color-sage-light: #7A9B8A;
+  --color-slate-brand: #4A5D6B;
+  --color-slate-light: #6A8090;
+  --color-cream: #FAF9F6;
+  --color-warm-white: #F5F2ED;
+  --color-parchment: #EEE9E0;
+  --color-charcoal: #2A2A2A;
+  --color-dark-bg: #181818;
+  --color-dark-surface: #1F1F1F;
+  --color-dark-elevated: #262626;
+  --color-dark-border: #333333;
+
+  /* Font families — mapped from next/font CSS variables */
+  --font-display: var(--font-display-var), "Playfair Display", serif;
+  --font-tagline: var(--font-tagline-var), "Cormorant Garamond", serif;
+  --font-body: var(--font-body-var), "Source Sans 3", sans-serif;
+  --font-reading: var(--font-reading-var), "Crimson Pro", Georgia, serif;
+  --font-tech: var(--font-tech-var), "JetBrains Mono", monospace;
+  --font-garden-display: var(--font-garden-display-var), "Sora", system-ui, sans-serif;
+  --font-garden-body: var(--font-garden-body-var), "DM Sans", system-ui, sans-serif;
+
+  /* Animations */
+  --animate-fade-in: fade-in 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  --animate-slide-up: slide-up 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  --animate-pulse-warm: pulse-warm 3s ease-in-out infinite;
+
+  @keyframes fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  @keyframes slide-up {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes pulse-warm {
+    0%, 100% { opacity: 0.45; }
+    50% { opacity: 0.15; }
+  }
+
+  @keyframes chip-pulse {
+    0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+    50% { transform: translate(-50%, -50%) scale(1.04); opacity: 0.92; }
+  }
+
+  @keyframes garden-float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+
+  @keyframes garden-glow-pulse {
+    0%, 100% { opacity: 0.55; }
+    50% { opacity: 0.85; }
+  }
+}
+
+/* ═══ Base Styles ═══ */
+/* Layered so Tailwind utilities (mx-auto, p-*, etc.) win over this reset.
+   Unlayered, this reset's margin:0 silently overrode .mx-auto and pinned every
+   max-width container to the left. */
+@layer base {
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--cream);
+  color: var(--charcoal);
+  font-family: var(--font-body);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ═══ Typography Defaults ═══ */
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  line-height: 1.2;
+}
+
+/* ═══ Design Motifs ═══ */
+
+/* Diamond Crosshatch Pattern */
+.crosshatch-bg {
+  background-image:
+    linear-gradient(45deg, transparent 49%, rgba(173,80,56,0.025) 49%, rgba(173,80,56,0.025) 51%, transparent 51%),
+    linear-gradient(-45deg, transparent 49%, rgba(196,165,116,0.02) 49%, rgba(196,165,116,0.02) 51%, transparent 51%);
+  background-size: 36px 36px;
+}
+
+/* Gradient Text */
+.gradient-text {
+  background: var(--gradient-warm);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ═══ Scroll Reveal ═══ */
+.reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ═══ Hover Utilities ═══ */
+.hover-lift {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.hover-lift:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+}
+
+/* ═══ Selection ═══ */
+::selection {
+  background-color: rgba(173, 80, 56, 0.15);
+  color: var(--charcoal);
+}
+
+/* === Garden Orbit (ASCII-only comments: Tailwind v4 trips on non-ASCII near tokens) === */
+@keyframes orbit-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+@keyframes orbit-spin-rev {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(-360deg); }
+}
+@keyframes edenville-bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-14px); }
+}
+
+.orbit-stage {
+  position: relative;
+  width: var(--stage);
+  height: var(--stage);
+  margin: 0 auto;
+}
+/* Decorative orbit paths */
+.orbit-ring {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  border: 1px solid rgba(78, 191, 120, 0.12);
+  pointer-events: none;
+}
+/* The rotating arm: a zero-size point at the stage center */
+.orbit-arm {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  animation: orbit-spin var(--orbit-dur, 48s) linear infinite;
+  animation-delay: var(--orbit-delay, 0s);
+}
+.orbit-arm.rev { animation-name: orbit-spin-rev; }
+/* Node sits on the ring radius */
+.orbit-node {
+  position: absolute;
+  transform: translate(-50%, -50%) translateY(calc(-1 * var(--orbit-r)));
+}
+/* Counter-rotation keeps each logo upright while it revolves */
+.orbit-chip {
+  animation: orbit-spin-rev var(--orbit-dur, 48s) linear infinite;
+  animation-delay: var(--orbit-delay, 0s);
+}
+.orbit-arm.rev .orbit-chip { animation-name: orbit-spin; }
+
+/* Hover anywhere on the stage to pause and inspect */
+.orbit-stage:hover .orbit-arm,
+.orbit-stage:hover .orbit-chip { animation-play-state: paused; }
+
+.orbit-center-pos {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 3;
+}
+.orbit-center { animation: edenville-bob 7s ease-in-out infinite; }
+.orbit-glow { animation: garden-glow-pulse 5s ease-in-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .orbit-arm, .orbit-chip, .orbit-center, .orbit-glow { animation: none !important; }
+}
+
+/* Edenville mark in the nav (Edenville/Garden surface): gentle float + glow */
+@keyframes edenville-nav-pulse {
+  0%, 100% { filter: drop-shadow(0 0 4px rgba(37,176,106,0.45)); transform: translateY(0); }
+  50% { filter: drop-shadow(0 0 11px rgba(37,176,106,0.85)); transform: translateY(-1.5px); }
+}
+.edenville-nav-logo { animation: edenville-nav-pulse 4.5s ease-in-out infinite; }
+/* Edenville emblem floating in a page hero */
+.edenville-float {
+  animation: edenville-bob 7s ease-in-out infinite;
+  filter: drop-shadow(0 0 34px rgba(37,176,106,0.32));
+}
+@media (prefers-reduced-motion: reduce) {
+  .edenville-nav-logo, .edenville-float { animation: none !important; }
+}

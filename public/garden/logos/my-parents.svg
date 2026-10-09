@@ -1,0 +1,12 @@
+<svg width="512" height="512" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="My Parents">
+  <title>My Parents</title>
+  <rect width="512" height="512" rx="112" fill="#011F5B"/>
+  <!-- a home: two parents under one roof -->
+  <path d="M132 238 L244 122 Q256 113 268 122 L380 238 L380 372 Q380 394 358 394 L154 394 Q132 394 132 372 Z" fill="#FFFFFF"/>
+  <!-- shoulders -->
+  <path d="M180 388 V356 a36 36 0 0 1 72 0 V388 Z" fill="#011F5B"/>
+  <path d="M260 388 V356 a36 36 0 0 1 72 0 V388 Z" fill="#990000"/>
+  <!-- heads: Mom (blue) and Dad (red), echoing the in-app avatar colors -->
+  <circle cx="216" cy="296" r="30" fill="#011F5B"/>
+  <circle cx="296" cy="296" r="30" fill="#990000"/>
+</svg>
