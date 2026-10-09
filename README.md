@@ -34,7 +34,3 @@ Then open http://localhost:3000.
 |---|---|
 | ![About](design-assets/screenshots/desktop/02-about.png) | ![About, mobile](design-assets/screenshots/mobile/02-about.png) |
 | ![Blog post](design-assets/screenshots/desktop/05-blog-post.png) | ![Blog post, mobile](design-assets/screenshots/mobile/05-blog-post.png) |
-
----
-
-Questions about how it was built: [support@edenvillelabs.com](mailto:support@edenvillelabs.com).
